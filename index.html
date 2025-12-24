@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lease&Co | Professional Trailer Rentals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1f2937;
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #111827 0%, #1f3a5f 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 80px 20px;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #111827;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .hero-image {
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .feature {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature h3 {
+            color: #059669;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .pricing-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+        
+        .pricing-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #111827;
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #111827;
+        }
+        
+        .card-description {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 10px;
+        }
+        
+        .price-duration {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4);
+        }
+        
+        .cta-section {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #111827 0%, #1f3a5f 100%);
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        footer {
+            padding: 30px 20px;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+        }
+        
+        .contact-info a {
+            color: #10b981;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-btn {
+            color: #6b7280;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        
+        .close-btn:hover {
+            color: #111827;
+        }
+        
+        .modal-content h2 {
+            color: #111827;
+            margin-bottom: 20px;
+            margin-top: 0;
+            clear: both;
+        }
+        
+        .modal-content p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .modal-contacts {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .modal-contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .modal-contact-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .modal-contact-item a {
+            color: #059669;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-contact-item a:hover {
+            color: #047857;
+        }
+        
+        .modal-contact-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .modal .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        /* Why Choose Us Section */
+        .why-choose-section {
+            padding: 80px 20px;
+            background-color: white;
+        }
+        
+        .why-choose-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #111827;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .benefit-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #f0fdf4 100%);
+            border-left: 4px solid #059669;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(5, 150, 105, 0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.4rem;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+        
+        .benefit-card p {
+            color: #6b7280;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        @media (max-width: 768px) {
+            .modal-content {
+                width: 95%;
+                padding: 30px;
+                margin: 30% auto;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .why-choose-section h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .close-btn {
+            color: #6b7280;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+        
+        .close-btn:hover {
+            color: #111827;
+        }
+        
+        .modal-content h2 {
+            color: #111827;
+            margin-bottom: 20px;
+            margin-top: 0;
+            clear: both;
+        }
+        
+        .modal-content p {
+            color: #6b7280;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .modal-contacts {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .modal-contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .modal-contact-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .modal-contact-item a {
+            color: #059669;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-contact-item a:hover {
+            color: #047857;
+        }
+        
+        .modal-contact-icon {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .modal .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+            }
+            
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h1>Lease&Co</h1>
+    <p>Professional 53 ft Dry Van Trailer Rentals</p>
+</header>
+
+<!-- Hero Section -->
+<div class="container">
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Premium Trailer Leasing Solutions</h2>
+            <p>Whether you need short-term or long-term solutions, our 53 ft dry van trailers are perfect for your logistics and transportation needs. Reliable, well-maintained, and ready to go.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>✓ Reliable</h3>
+                    <p>Well-maintained fleet</p>
+                </div>
+                <div class="feature">
+                    <h3>✓ Affordable</h3>
+                    <p>Competitive pricing</p>
+                </div>
+                <div class="feature">
+                    <h3>✓ Professional</h3>
+                    <p>Expert support</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/van53.webp" alt="53 ft Dry Van Trailer">
+        </div>
+    </section>
+</div>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section">
+    <div class="container">
+        <h2>Why Choose Lease&Co?</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🚛</div>
+                <h3>Premium Fleet</h3>
+                <p>Our trailers are regularly maintained and inspected to ensure they meet the highest standards of quality and safety.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Competitive Rates</h3>
+                <p>Get the best value for your money with our transparent pricing and no hidden fees. What you see is what you pay.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <h3>Fast & Easy Process</h3>
+                <p>Simple online booking and quick approval process. Get your trailer leased in minutes, not days.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🛠️</div>
+                <h3>24/7 Support</h3>
+                <p>Our dedicated support team is available around the clock to help with any questions or issues.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📍</div>
+                <h3>Flexible Locations</h3>
+                <p>Multiple pickup and drop-off locations across the region for your convenience.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✅</div>
+                <h3>Trusted Partner</h3>
+                <p>Over 10 years of experience serving logistics companies and trucking businesses nationwide.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section">
+    <div class="container">
+        <h2>Simple & Transparent Pricing</h2>
+        <div class="pricing-cards">
+            <div class="card">
+                <h3>1 Month Lease</h3>
+                <p class="card-description">Perfect for short-term needs</p>
+                <div class="price">$400</div>
+                <p class="price-duration">per month</p>
+                <button class="btn" onclick="openModal()">Inquire Now</button>
+            </div>
+            <div class="card">
+                <h3>3 Month Lease</h3>
+                <p class="card-description">Best value for medium-term</p>
+                <div class="price">$1,000</div>
+                <p class="price-duration">for 3 months</p>
+                <button class="btn" onclick="openModal()">Inquire Now</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Get Started?</h2>
+        <p>Contact us today to reserve your 53 ft dry van trailer</p>
+        <button class="btn" onclick="openModal()">Get in Touch</button>
+    </div>
+</section>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <h2>Get in Touch with Lease&Co</h2>
+        <p>We'd love to help you find the perfect trailer solution for your business. Reach out to us today and our team will be happy to assist you with all your leasing needs.</p>
+        
+        <div class="modal-contacts">
+            <div class="modal-contact-item">
+                <span class="modal-contact-icon">📞</span>
+                <a href="tel:+17172829550">+1 (717) 282-9550</a>
+            </div>
+            <div class="modal-contact-item">
+                <span class="modal-contact-icon">📞</span>
+                <a href="tel:+19717992854">+1 (971) 799-2854</a>
+            </div>
+            <div class="modal-contact-item">
+                <span class="modal-contact-icon">📧</span>
+                <a href="mailto:Eduardsmith251@gmail.com">Eduardsmith251@gmail.com</a>
+            </div>
+        </div>
+        
+        <p style="font-size: 0.9rem; color: #9ca3af;">Our team is available Monday - Friday, 9am - 5pm EST. We'll get back to you as soon as possible!</p>
+        <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2025 Lease&Co. All rights reserved.</p>
+    <div class="contact-info">
+        <a href="tel:+17172829550">📞 +1 (717) 282-9550</a>
+        <a href="tel:+19717992854">📞 +1 (971) 799-2854</a>
+        <a href="mailto:Eduardsmith251@gmail.com">📧 Eduardsmith251@gmail.com</a>
+    </div>
+</footer>
+
+<script>
+    function openModal() {
+        document.getElementById("contactModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+        document.getElementById("contactModal").style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    // Close modal when clicking outside the modal content
+    window.onclick = function(event) {
+        const modal = document.getElementById("contactModal");
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
